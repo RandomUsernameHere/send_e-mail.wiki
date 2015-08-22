@@ -1,4 +1,10 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Класс для отправки почты(с вложениями либо без них)</title>
+</head>
+<body>
 
 <h1>Класс для отправки почты(с вложениями либо без них)</h1>
 
@@ -48,7 +54,7 @@
 
     <div>
         <p>
-            Все данные для формирования письма можно передать прямо в конструктор:
+            Все данные для формирования письма можно передать прямо в конструктор:</p>
             <div>
                 <pre class="php" style="font-family:monospace;"><span style="color: #000088;">$mailSend</span> <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> \web136\email\EmailSender<span style="color: #009900;">&#40;</span>
         <span style="color: #990000;">array</span>
@@ -64,7 +70,7 @@
         <span style="color: #009900;">&#41;</span>
     <span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></pre>
             </div>
-        </p>
+
         <p>После этого воспользоваться методом <a href="#method_send">send()</a></p>
         <p>Можно создать объект класса без параметров, а всю необходимую информацию передать при вызове метода
             <a href="#method_send">send()</a></p>
@@ -199,7 +205,21 @@
                     <td id="FILE_ATTACH">FILE_ATTACH</td>
                     <td>string|array</td>
                     <td></td>
-                    <td>Файл или файлы вложений</td>
+                    <td>Файл или файлы вложений.
+                    Поддерживаются массивы вида:<br>
+                        <span style="color: #990000;">array</span>(<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #0000ff;">'/filepath/filename.ext',</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #0000ff;">'/filepath/filename2.ext',</span><br>
+                        );<br>
+                        <span style="color: #990000;">array</span>(<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #0000ff;">'NAME'=>'Name_in_message',</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #0000ff;">'PATH'=>'/filepath/filename.ext'</span><br>
+                        );<br>
+                        <span style="color: #000088;">$attach[]</span> = <span style="color: #990000;">array</span>(<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #0000ff;">'NAME'=>'Name_in_message',</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #0000ff;">'PATH'=>'/filepath/filename.ext'</span><br>
+                        );<br>
+                    </td>
                 </tr>
 
             </tbody>
@@ -343,10 +363,10 @@
         <span style="color: #0000ff;">public</span> function setMessage<span
             style="color: #008000;">&#40;</span>$message<span style="color: #008000;">&#41;</span>
     </div>
-    <div id="method_send"><h2>
+    <div id="method_send">
         <span style="color: #0000ff;">public</span> function send<span style="color: #008000;">&#40;</span>array
         $params<span style="color: #000080;">=</span>array<span style="color: #008000;">&#40;</span><span
-            style="color: #008000;">&#41;</span><span style="color: #008000;">&#41;</span></h2>
+            style="color: #008000;">&#41;</span><span style="color: #008000;">&#41;</span>
         <div class="description">
             <h3>Описание</h3>
             <div>Метод отвечает за отправку почты</div>
@@ -361,8 +381,11 @@
                 <p>В случае ошибки возвращает объект класса \Exception, содержащий описание ошибки.</p>
                 <p>В случае успеха возвращает true</p>
 
-                
+
             </div>
         </div>
     </div>
 </div>
+
+</body>
+</html>
